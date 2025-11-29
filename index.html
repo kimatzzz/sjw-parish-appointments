@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Saint Joseph the Worker Parish – Sacrament Appointments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --green: #2f6f4e;
+      --green-dark: #234f38;
+      --green-soft: #d4e7dd;
+      --beige: #f5efe3;
+      --beige-dark: #e3d6bc;
+      --text-main: #23302a;
+      --text-muted: #6b746f;
+      --border-soft: #e1e3dd;
+      --danger: #a14242;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      /* Anniversary banner background + beige overlay */
+      background:
+        linear-gradient(
+          rgba(245, 239, 227, 0.94),
+          rgba(245, 239, 227, 0.96)
+        ),
+        url("sjw-banner.jpg") center top / cover fixed no-repeat;
+      color: var(--text-main);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.75rem;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 0.75rem; }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .brand-sub { font-size: 0.7rem; color: var(--text-muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .nav-link.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      transition: background 0.18s ease, transform 0.12s ease,
+        box-shadow 0.12s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(19, 61, 41, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover { background: var(--beige-dark); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green-dark);
+    }
+
+    .btn-outline:hover { background: var(--green-soft); }
+
+    .btn-sm {
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    main { flex: 1; padding: 1.5rem 1rem 2.5rem; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f3f0e5;
+    }
+
+    .card + .card { margin-top: 1rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1.25rem; }
+
+    .text-muted { color: var(--text-muted); }
+    .text-right { text-align: right; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      font-size: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--green-soft);
+      color: var(--green-dark);
+      gap: 0.25rem;
+    }
+
+    .badge-sacrament {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .pill-step {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 0.75rem;
+      gap: 0.35rem;
+    }
+
+    .pill-step span.index {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* HOME */
+    #view-home h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-side {
+      background: linear-gradient(135deg, #ffffff, #f5efe3);
+      border-radius: 1.5rem;
+      border: 1px solid var(--border-soft);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-calendar {
+      border-radius: 1rem;
+      border: 1px dashed var(--beige-dark);
+      padding: 1rem;
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-calendar h4 {
+      margin: 0 0 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .calendar-day {
+      text-align: center;
+      padding: 0.25rem 0;
+      border-radius: 0.25rem;
+      font-size: 0.7rem;
+    }
+
+    .calendar-day.header {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .calendar-day.slot {
+      border: 1px solid var(--border-soft);
+      background: #fff;
+    }
+
+    .calendar-day.slot.highlight {
+      background: var(--green-soft);
+      border-color: var(--green);
+      font-weight: 600;
+    }
+
+    /* LOGIN */
+    .center-card {
+      max-width: 420px;
+      margin: 2rem auto 0;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+    }
+
+    /* FORMS */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .fieldset { margin-top: 0.75rem; }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .field-label span.hint {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.9rem;
+      border-radius: 0.55rem;
+      border: 1px solid #dadad0;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease,
+        background 0.16s ease;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(47, 111, 78, 0.18);
+      background: #fffdf8;
+    }
+
+    textarea { min-height: 80px; resize: vertical; }
+
+    .radio-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 0.18rem;
+      background: var(--beige-dark);
+      border-radius: 999px;
+      gap: 0.15rem;
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tab.active {
+      background: #fff;
+      color: var(--green-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* REVIEW */
+    .review-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .review-item { font-size: 0.9rem; }
+
+    .review-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .review-value { margin-top: 0.1rem; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      gap: 0.35rem;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--beige-dark);
+      padding-left: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .timeline-item {
+      margin-bottom: 0.35rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      position: absolute;
+      left: -15px;
+      top: 4px;
+    }
+
+    /* DASHBOARD & SCHEDULE CHECKER */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .summary-card {
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      background: #fffdf8;
+      border: 1px solid var(--beige-dark);
+      font-size: 0.85rem;
+    }
+
+    .summary-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .schedule-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .filter-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fffdf8;
+    }
+
+    .filter-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .badge-baptism { background: var(--green); }
+    .badge-matrimony { background: var(--beige-dark); border: 1px solid var(--green-dark); }
+
+    .schedule-calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .schedule-calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .cal-nav-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .cal-nav-btn:hover {
+      background: var(--beige-dark);
+    }
+
+    .schedule-day {
+      border-radius: 0.6rem;
+      padding: 0.35rem 0.45rem;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      min-height: 60px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .schedule-day.header {
+      text-align: center;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      min-height: auto;
+      cursor: default;
+    }
+
+    .schedule-day.inactive {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    .schedule-day.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(47, 111, 78, 0.3);
+      background: #fdfbf5;
+    }
+
+    .schedule-day-number {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .schedule-day-counts {
+      font-size: 0.7rem;
+      margin-top: 0.1rem;
+    }
+
+    .dot-row {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      margin-top: 0.2rem;
+    }
+
+    .dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+      border-radius: 999px;
+      padding: 0.12rem 0.35rem;
+      font-size: 0.68rem;
+    }
+
+    .dot-pill.baptism {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .dot-pill.matrimony {
+      background: var(--beige-dark);
+      color: var(--green-dark);
+    }
+
+    .dot-pill span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .schedule-list {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 0.75rem;
+    }
+
+    .schedule-item {
+      padding: 0.4rem 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .schedule-sac-badge {
+      border-radius: 999px;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.7rem;
+    }
+
+    .schedule-sac-baptism {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .schedule-sac-matrimony {
+      background: var(--beige-dark);
+      color: var(--green-dark);
+    }
+
+    /* ADMIN TABLE */
+    .table-wrapper {
+      max-height: 260px;
+      overflow-y: auto;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #fffdf8;
+      z-index: 1;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .badge-status {
+      border-radius: 999px;
+      padding: 0.08rem 0.45rem;
+      font-size: 0.72rem;
+    }
+
+    .badge-status.done {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .badge-status.pending {
+      background: #fff2e0;
+      color: #8a5a24;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 0.8rem 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: #f9f4ea;
+      border-top: 1px solid var(--border-soft);
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      main { padding-inline: 0.75rem; }
+      .hero { grid-template-columns: minmax(0,1fr); }
+      .hero-side { order: -1; }
+      .review-grid { grid-template-columns: minmax(0,1fr); }
+      .grid-2 { grid-template-columns: minmax(0,1fr); }
+      .hero-calendar { grid-template-columns: minmax(0,1fr); }
+      .summary-grid { grid-template-columns: minmax(0,1fr); }
+      .navbar { flex-wrap: wrap; gap: 0.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .navbar { padding-inline: 1rem; }
+      .card { padding-inline: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-left">
+        <img src="sjw-logo.png" alt="Saint Joseph the Worker Parish logo" class="logo-img" />
+        <div>
+          <div class="brand-text">Saint Joseph the Worker Parish</div>
+          <div class="brand-sub">Villa San Jose Subd., Brgy. Cutcut 1st, Capas, Tarlac</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <div id="nav-home" class="nav-link active" onclick="navigateTo('home')">
+          Home
+        </div>
+        <div id="nav-appointments" class="nav-link" onclick="navigateTo('form')">
+          Customer Appointment
+        </div>
+        <div id="nav-dashboard" class="nav-link hidden" onclick="navigateTo('dashboard')">
+          Admin Dashboard
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button id="btn-login-nav" class="btn btn-outline btn-sm" onclick="navigateTo('login')">
+          Parish Staff Login
+        </button>
+        <button id="btn-logout-nav" class="btn btn-ghost btn-sm hidden" onclick="logout()">
+          Log out
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container">
+        <!-- HOME VIEW -->
+        <section id="view-home">
+          <div class="hero card">
+            <div>
+              <div class="pill-step">
+                <span class="index">1</span>
+                <span>Book a sacrament appointment in minutes</span>
+              </div>
+
+              <h1 class="mt-3">
+                Online Registration for Matrimony &amp; Baptism
+              </h1>
+              <p class="text-muted mt-2">
+                Fill out the official parish information sheet, review your
+                details, and receive a confirmed schedule – all from the comfort
+                of your home.
+              </p>
+
+              <div class="mt-4" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="startBooking()">
+                  Customer Appointment
+                </button>
+                <button class="btn btn-ghost" onclick="navigateTo('login')">
+                  Admin Login / Schedule
+                </button>
+              </div>
+
+              <div class="mt-4 grid-3">
+                <div>
+                  <div class="chip">
+                    <span>✓</span> Matrimony
+                  </div>
+                  <p class="text-muted mt-1" style="font-size: 0.85rem">
+                    Capture groom &amp; bride details and sacramental history.
+                  </p>
+                </div>
+                <div>
+                  <div class="chip">
+                    <span>✓</span> Baptism
+                  </div>
+                  <p class="text-muted mt-1" style="font-size: 0.85rem">
+                    Register a child, parents, and godparents with one form.
+                  </p>
+                </div>
+                <div>
+                  <div class="chip">
+                    <span>✓</span> Saved on this device
+                  </div>
+                  <p class="text-muted mt-1" style="font-size: 0.85rem">
+                    Appointments are stored locally and stay even after refresh.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-side">
+              <div>
+                <span class="badge-sacrament">Sample Schedule</span>
+                <p class="mt-2" style="font-weight: 600; margin-bottom: 0">
+                  Upcoming Sacramental Slots
+                </p>
+                <p class="text-muted" style="font-size: 0.8rem">
+                  Final date and time will be confirmed by the parish office.
+                </p>
+              </div>
+
+              <div class="hero-calendar">
+                <div>
+                  <h4>Sunday Baptisms</h4>
+                  <p class="text-muted">
+                    Ordinary Baptism every Sunday at <strong>10:30 AM</strong>.
+                  </p>
+                  <div class="calendar-grid">
+                    <div class="calendar-day header">S</div>
+                    <div class="calendar-day header">M</div>
+                    <div class="calendar-day header">T</div>
+                    <div class="calendar-day header">W</div>
+                    <div class="calendar-day header">T</div>
+                    <div class="calendar-day header">F</div>
+                    <div class="calendar-day header">S</div>
+                    <div class="calendar-day slot"></div>
+                    <div class="calendar-day slot">1</div>
+                    <div class="calendar-day slot">2</div>
+                    <div class="calendar-day slot">3</div>
+                    <div class="calendar-day slot">4</div>
+                    <div class="calendar-day slot">5</div>
+                    <div class="calendar-day slot">6</div>
+                    <div class="calendar-day slot">7</div>
+                    <div class="calendar-day slot highlight">8</div>
+                    <div class="calendar-day slot">9</div>
+                    <div class="calendar-day slot">10</div>
+                    <div class="calendar-day slot">11</div>
+                    <div class="calendar-day slot">12</div>
+                    <div class="calendar-day slot">13</div>
+                    <div class="calendar-day slot">14</div>
+                  </div>
+                </div>
+                <div>
+                  <h4>Matrimony</h4>
+                  <p class="text-muted">
+                    Weddings are scheduled on
+                    <strong>Fridays &amp; Saturdays</strong> by appointment.
+                  </p>
+                  <ul class="text-muted" style="padding-left: 1rem; font-size:0.85rem;">
+                    <li>Submit forms at least 3 months in advance.</li>
+                    <li>Prepare baptism &amp; confirmation certificates.</li>
+                    <li>Parish staff will contact you to finalize the date.</li>
+                  </ul>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Customer View of Open Dates -->
+          <div class="card mt-3">
+            <div class="section-title">Open Dates (next 30 days)</div>
+            <p class="text-muted" style="font-size:0.85rem;">
+              These dates currently have <strong>no appointments saved on this device</strong>.
+              Once an appointment is added, that date will disappear from this list.
+            </p>
+            <div id="home-availability-list" style="font-size:0.85rem; margin-top:0.6rem;"></div>
+          </div>
+        </section>
+
+        <!-- LOGIN VIEW -->
+        <section id="view-login" class="hidden">
+          <div class="center-card card">
+            <h2>Parish Portal Login</h2>
+            <p class="text-muted" style="font-size: 0.9rem">
+              Log in to manage sacrament appointments, mark completed sacraments,
+              and check the schedule.
+            </p>
+
+            <form class="mt-3" onsubmit="handleLogin(event)">
+              <div class="fieldset">
+                <div class="field-label">Email</div>
+                <input
+                  type="email"
+                  id="login-email"
+                  class="input"
+                  required
+                  placeholder="parish.staff@example.com"
+                />
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Password</div>
+                <input
+                  type="password"
+                  id="login-password"
+                  class="input"
+                  required
+                  placeholder="Use password: parish"
+                />
+              </div>
+              <p id="login-error" class="error-text hidden">
+                Invalid credentials. Use any email and password “parish”.
+              </p>
+
+              <div
+                class="mt-3"
+                style="display: flex; justify-content: space-between; gap: 1rem"
+              >
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  onclick="navigateTo('home')"
+                >
+                  ← Back to Home
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  Log in
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- FORM VIEW -->
+        <section id="view-form" class="hidden">
+          <div class="card">
+            <div class="form-header">
+              <div>
+                <div class="pill-step">
+                  <span class="index">2</span>
+                  <span>Fill out the information sheet</span>
+                </div>
+                <h2 class="mt-3">Sacrament Appointment Form</h2>
+                <p class="text-muted" style="font-size: 0.9rem">
+                  Choose the sacrament and provide all required information.
+                  This follows the official parish forms for Matrimony and
+                  Baptism.
+                </p>
+              </div>
+              <div>
+                <div class="field-label">Sacrament</div>
+                <div class="tabs">
+                  <button
+                    class="tab active"
+                    id="tab-matrimony"
+                    onclick="switchSacrament('matrimony')"
+                    type="button"
+                  >
+                    Matrimony
+                  </button>
+                  <button
+                    class="tab"
+                    id="tab-baptism"
+                    onclick="switchSacrament('baptism')"
+                    type="button"
+                  >
+                    Baptism
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MATRIMONY FORM -->
+          <form
+            id="form-matrimony"
+            class="card mt-3"
+            onsubmit="handleReview(event, 'matrimony')"
+          >
+            <div class="section-title">Proposed Wedding Details</div>
+            <div class="grid-2">
+              <div class="fieldset">
+                <div class="field-label">Date of Wedding</div>
+                <input
+                  type="date"
+                  class="input"
+                  id="m-wedding-date"
+                  required
+                />
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Time of Wedding</div>
+                <input
+                  type="time"
+                  class="input"
+                  id="m-wedding-time"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="grid-2 mt-4">
+              <!-- Groom -->
+              <div>
+                <div class="section-title">Groom's Information</div>
+                <div class="fieldset">
+                  <div class="field-label">Full Name</div>
+                  <input
+                    id="m-groom-name"
+                    class="input"
+                    required
+                    placeholder="Given, Middle, Surname"
+                  />
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Birthday</div>
+                    <input
+                      type="date"
+                      id="m-groom-birthday"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Age</div>
+                    <input
+                      type="number"
+                      id="m-groom-age"
+                      min="18"
+                      class="input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Address</div>
+                  <input
+                    id="m-groom-address"
+                    class="input"
+                    required
+                  />
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Contact No.</div>
+                    <input
+                      id="m-groom-contact"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Place of Birth</div>
+                    <input
+                      id="m-groom-birthplace"
+                      class="input"
+                      required
+                      placeholder="City / Province"
+                    />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Father's Name</div>
+                    <input
+                      id="m-groom-father"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Mother's Name</div>
+                    <input
+                      id="m-groom-mother"
+                      class="input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Religion</div>
+                  <input
+                    id="m-groom-religion"
+                    class="input"
+                    required
+                    placeholder="e.g. Roman Catholic"
+                  />
+                </div>
+              </div>
+
+              <!-- Bride -->
+              <div>
+                <div class="section-title">Bride's Information</div>
+                <div class="fieldset">
+                  <div class="field-label">Full Name</div>
+                  <input
+                    id="m-bride-name"
+                    class="input"
+                    required
+                    placeholder="Given, Middle, Surname"
+                  />
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Birthday</div>
+                    <input
+                      type="date"
+                      id="m-bride-birthday"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Age</div>
+                    <input
+                      type="number"
+                      id="m-bride-age"
+                      min="18"
+                      class="input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Address</div>
+                  <input
+                    id="m-bride-address"
+                    class="input"
+                    required
+                  />
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Contact No.</div>
+                    <input
+                      id="m-bride-contact"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Place of Birth</div>
+                    <input
+                      id="m-bride-birthplace"
+                      class="input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Father's Name</div>
+                    <input
+                      id="m-bride-father"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Mother's Name</div>
+                    <input
+                      id="m-bride-mother"
+                      class="input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Religion</div>
+                  <input
+                    id="m-bride-religion"
+                    class="input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="section-title">Sacramental History</div>
+              <div class="grid-3">
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Baptism (Groom)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-baptism"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-baptism"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Holy Eucharist (Groom)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-eucharist"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-eucharist"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Confirmation (Groom)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-confirmation"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-groom-confirmation"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-3 mt-3">
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Baptism (Bride)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-baptism"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-baptism"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Holy Eucharist (Bride)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-eucharist"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-eucharist"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">
+                    Sacrament of Confirmation (Bride)
+                  </div>
+                  <div class="radio-row">
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-confirmation"
+                        value="Yes"
+                        required
+                      />
+                      Yes
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="m-bride-confirmation"
+                        value="No"
+                      />
+                      No
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-4"
+              style="display: flex; justify-content: space-between; gap: 1rem"
+            >
+              <button
+                type="button"
+                class="btn btn-ghost"
+                onclick="navigateTo('home')"
+              >
+                ← Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary"
+              >
+                Review Details →
+              </button>
+            </div>
+          </form>
+
+          <!-- BAPTISM FORM -->
+          <form
+            id="form-baptism"
+            class="card mt-3 hidden"
+            onsubmit="handleReview(event, 'baptism')"
+          >
+            <div class="section-title">Child's Information</div>
+            <div class="grid-2">
+              <div class="fieldset">
+                <div class="field-label">Given Name</div>
+                <input
+                  id="b-child-given"
+                  class="input"
+                  required
+                />
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Middle Name</div>
+                <input
+                  id="b-child-middle"
+                  class="input"
+                />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="fieldset">
+                <div class="field-label">Surname</div>
+                <input
+                  id="b-child-surname"
+                  class="input"
+                  required
+                />
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Birthday of Child</div>
+                <input
+                  type="date"
+                  id="b-child-birthday"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+            <div class="fieldset">
+              <div class="field-label">Sex of the Child</div>
+              <select
+                id="b-child-sex"
+                required
+              >
+                <option value="">Select sex</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+
+            <div class="grid-2 mt-4">
+              <div>
+                <div class="section-title">Name of Father</div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Given Name</div>
+                    <input
+                      id="b-father-given"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Middle Name</div>
+                    <input
+                      id="b-father-middle"
+                      class="input"
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Surname</div>
+                  <input
+                    id="b-father-surname"
+                    class="input"
+                    required
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="section-title">Name of Mother</div>
+                <div class="grid-2">
+                  <div class="fieldset">
+                    <div class="field-label">Given Name</div>
+                    <input
+                      id="b-mother-given"
+                      class="input"
+                      required
+                    />
+                  </div>
+                  <div class="fieldset">
+                    <div class="field-label">Middle Name</div>
+                    <input
+                      id="b-mother-middle"
+                      class="input"
+                    />
+                  </div>
+                </div>
+                <div class="fieldset">
+                  <div class="field-label">Surname</div>
+                  <input
+                    id="b-mother-surname"
+                    class="input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="fieldset mt-3">
+              <div class="field-label">Address</div>
+              <input
+                id="b-address"
+                class="input"
+                required
+                placeholder="Street, Barangay, Town / City"
+              />
+            </div>
+
+            <div class="fieldset mt-2">
+              <div class="field-label">Marriage of Parents</div>
+              <div class="radio-row">
+                <label>
+                  <input
+                    type="radio"
+                    name="b-marriage"
+                    value="Church"
+                    required
+                  />
+                  Church
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="b-marriage"
+                    value="Civil"
+                  />
+                  Civil
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="b-marriage"
+                    value="Not Married"
+                  />
+                  Not Married
+                </label>
+              </div>
+            </div>
+
+            <div class="section-title mt-4">Sponsors (Godparents)</div>
+            <div class="grid-2">
+              <div class="fieldset">
+                <div class="field-label">Name of Ninongs (Godfathers)</div>
+                <textarea
+                  id="b-ninongs"
+                  placeholder="List names of godfathers"
+                ></textarea>
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Name of Ninangs (Godmothers)</div>
+                <textarea
+                  id="b-ninangs"
+                  placeholder="List names of godmothers"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="grid-2 mt-4">
+              <div class="fieldset">
+                <div class="field-label">
+                  Proposed Date/Time of Baptism
+                  <span class="hint">(subject to confirmation)</span>
+                </div>
+                <div class="grid-2">
+                  <input
+                    type="date"
+                    id="b-date"
+                    class="input"
+                    required
+                  />
+                  <input
+                    type="time"
+                    id="b-time"
+                    class="input"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="fieldset">
+                <div class="field-label">Contact Number</div>
+                <input
+                  id="b-contact"
+                  class="input"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="card mt-3" style="background: #fffdf7">
+              <div class="section-title">Important Notes</div>
+              <ul class="text-muted" style="font-size: 0.85rem">
+                <li>
+                  Ordinary Baptism every Sunday at <strong>10:30 AM</strong>.
+                </li>
+                <li>
+                  Special Baptism (Mon–Sat &amp; Sunday afternoon) may incur
+                  additional fees.
+                </li>
+                <li>
+                  Bring original and photocopy of the child's birth certificate
+                  on the day of baptism.
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="mt-4"
+              style="display: flex; justify-content: space-between; gap: 1rem"
+            >
+              <button
+                type="button"
+                class="btn btn-ghost"
+                onclick="navigateTo('home')"
+              >
+                ← Cancel
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary"
+              >
+                Review Details →
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- REVIEW VIEW -->
+        <section id="view-review" class="hidden">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between">
+              <div>
+                <div class="pill-step">
+                  <span class="index">3</span>
+                  <span>Review your information</span>
+                </div>
+                <h2 class="mt-3" id="review-title"></h2>
+                <p class="text-muted" style="font-size: 0.9rem">
+                  Please make sure all names, dates, and sacramental details are
+                  correct before submitting. You can still go back and edit.
+                </p>
+              </div>
+              <div class="text-right">
+                <div class="badge-sacrament" id="review-sacrament"></div>
+                <div class="mt-2 status-pill">
+                  <span>●</span> Status: Draft
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-grid mt-3">
+            <div id="review-main" class="card"></div>
+            <div class="card">
+              <div class="section-title">Submission Summary</div>
+              <div class="review-item">
+                <div class="review-label">Appointment Type</div>
+                <div
+                  id="review-summary-type"
+                  class="review-value"
+                ></div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Proposed Date &amp; Time</div>
+                <div
+                  id="review-summary-datetime"
+                  class="review-value"
+                ></div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Primary Contact</div>
+                <div
+                  id="review-summary-contact"
+                  class="review-value"
+                ></div>
+              </div>
+
+              <div class="mt-4">
+                <div class="review-label">Timeline</div>
+                <div class="timeline">
+                  <div class="timeline-item">
+                    Appointment request created (Draft)
+                  </div>
+                  <div class="timeline-item">
+                    After submission, parish staff will review and contact you
+                    for confirmation.
+                  </div>
+                  <div class="timeline-item">
+                    Final schedule will appear in your confirmation page.
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mt-4"
+                style="display: flex; flex-direction: column; gap: 0.5rem"
+              >
+                <button
+                  class="btn btn-primary"
+                  onclick="finalizeAppointment()"
+                >
+                  Finalize Appointment →
+                </button>
+                <button
+                  class="btn btn-ghost"
+                  onclick="goBackToForm()"
+                >
+                  ← Edit Information
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINAL VIEW -->
+        <section id="view-final" class="hidden">
+          <div class="card" style="background: #f5fff8">
+            <div
+              style="display: flex; justify-content: space-between; gap: 1rem"
+            >
+              <div>
+                <div class="pill-step">
+                  <span class="index">4</span>
+                  <span>Appointment submitted</span>
+                </div>
+                <h2 class="mt-3">Thank you for your registration</h2>
+                <p class="text-muted" style="font-size: 0.9rem">
+                  Your appointment request has been recorded on this device. The
+                  parish office will contact you to confirm the final schedule.
+                </p>
+              </div>
+              <div class="text-right">
+                <div class="status-pill">
+                  <span>●</span> Status: Pending Review
+                </div>
+                <p id="final-reference" class="mt-2" style="font-size: 0.8rem">
+                  Reference: —
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="section-title">Appointment Details</div>
+            <div id="final-details"></div>
+            <div
+              class="mt-4"
+              style="display: flex; justify-content: space-between; gap: 1rem"
+            >
+              <button
+                class="btn btn-ghost"
+                onclick="navigateTo('home')"
+              >
+                Back to Home
+              </button>
+              <div style="display: flex; gap: 0.5rem" id="final-admin-buttons">
+                <button
+                  class="btn btn-outline"
+                  onclick="navigateTo('dashboard')"
+                >
+                  Go to Admin Dashboard
+                </button>
+                <button
+                  class="btn btn-primary"
+                  onclick="logout()"
+                >
+                  Log out →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="hidden">
+          <div class="card">
+            <div class="section-title">Parish Dashboard</div>
+            <p class="text-muted" style="font-size: 0.9rem">
+              Schedule checker and appointment summary. All data is stored on
+              this device using local storage.
+            </p>
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid mt-3">
+              <div class="summary-card">
+                <div class="summary-label">Total Appointments</div>
+                <div id="dash-total-count" class="summary-number">0</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Baptism</div>
+                <div id="dash-baptism-count" class="summary-number">0</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Matrimony</div>
+                <div id="dash-matrimony-count" class="summary-number">0</div>
+              </div>
+            </div>
+
+            <!-- LATEST APPOINTMENT -->
+            <div
+              id="dashboard-empty"
+              class="mt-3 text-muted"
+              style="font-size: 0.85rem"
+            >
+              No appointments yet. Ask the parishioner to complete the online
+              form.
+            </div>
+
+            <div
+              id="dashboard-latest"
+              class="mt-3 hidden"
+            >
+              <div class="badge-sacrament" id="dash-sacrament"></div>
+              <h3
+                id="dash-title"
+                class="mt-2"
+              ></h3>
+              <div class="grid-3 mt-2" style="font-size: 0.85rem">
+                <div>
+                  <div class="review-label">Reference</div>
+                  <div id="dash-ref"></div>
+                </div>
+                <div>
+                  <div class="review-label">Date &amp; Time</div>
+                  <div id="dash-datetime"></div>
+                </div>
+                <div>
+                  <div class="review-label">Primary Contact</div>
+                  <div id="dash-contact"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN TABLE -->
+          <div class="card mt-3">
+            <div class="section-title">Appointments List</div>
+            <p class="text-muted" style="font-size:0.85rem;">
+              Scroll to see all appointments. Tick the box when a sacrament has been
+              celebrated. Status is saved locally.
+            </p>
+            <div class="table-wrapper mt-2">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reference</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Name / Title</th>
+                    <th>Sacrament</th>
+                    <th>Status</th>
+                    <th style="text-align:center;">Done?</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-appointments-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SCHEDULE CHECKER -->
+          <div class="card mt-3">
+            <div class="schedule-header">
+              <div>
+                <div class="section-title">Schedule Checker</div>
+                <p class="text-muted" style="font-size: 0.85rem">
+                  Colored calendar to check Baptism (green) and Matrimony
+                  (beige) appointments. Click a day to see details.
+                </p>
+              </div>
+              <div class="filter-row">
+                <label>
+                  <span class="filter-badge badge-baptism"></span>
+                  <input
+                    type="checkbox"
+                    id="filter-baptism"
+                    checked
+                    onchange="onFilterChange()"
+                  />
+                  Baptism
+                </label>
+                <label>
+                  <span class="filter-badge badge-matrimony"></span>
+                  <input
+                    type="checkbox"
+                    id="filter-matrimony"
+                    checked
+                    onchange="onFilterChange()"
+                  />
+                  Matrimony
+                </label>
+              </div>
+            </div>
+
+            <div class="schedule-calendar-header">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)">← Prev</button>
+              <div id="schedule-month-label" style="font-weight:600;"></div>
+              <button class="cal-nav-btn" onclick="changeMonth(1)">Next →</button>
+            </div>
+
+            <div id="schedule-calendar-grid" class="schedule-calendar-grid">
+              <!-- Calendar days injected by JS -->
+            </div>
+
+            <div class="schedule-list">
+              <div class="schedule-label" id="schedule-selected-date-label">
+                Select a day to see its appointments.
+              </div>
+              <div id="schedule-items"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Saint Joseph the Worker Parish · Villa San Jose Subd., Brgy. Cutcut 1st,
+      Capas, Tarlac · Local-storage prototype (data stays on this device only).
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "sjw_parish_appointments_v2";
+
+    const state = {
+      loggedIn: false,
+      currentSacrament: "matrimony",
+      reviewData: null,
+      appointments: [],
+      calendarYear: null,
+      calendarMonth: null,
+      selectedDate: null,
+      filters: {
+        baptism: true,
+        matrimony: true,
+      },
+    };
+
+    /* ---------------------- NAVIGATION & AUTH ---------------------- */
+
+    function setActiveNav(view) {
+      const map = {
+        home: "nav-home",
+        form: "nav-appointments",
+        dashboard: "nav-dashboard",
+      };
+      ["nav-home", "nav-appointments", "nav-dashboard"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (map[view] === id) el.classList.add("active");
+        else el.classList.remove("active");
+      });
+    }
+
+    function showView(id) {
+      [
+        "view-home",
+        "view-login",
+        "view-form",
+        "view-review",
+        "view-final",
+        "view-dashboard",
+      ].forEach((vid) => {
+        document.getElementById(vid).classList.add("hidden");
+      });
+      document.getElementById("view-" + id).classList.remove("hidden");
+    }
+
+    function updateAuthUI() {
+      document
+        .getElementById("btn-login-nav")
+        .classList.toggle("hidden", state.loggedIn);
+      document
+        .getElementById("btn-logout-nav")
+        .classList.toggle("hidden", !state.loggedIn);
+      document
+        .getElementById("nav-dashboard")
+        .classList.toggle("hidden", !state.loggedIn);
+    }
+
+    function navigateTo(view) {
+      if (view === "form") {
+        showView("form");
+        setActiveNav("form");
+        return;
+      }
+      if (view === "dashboard" && !state.loggedIn) {
+        showView("login");
+        setActiveNav("home");
+        return;
+      }
+      showView(view);
+      setActiveNav(view);
+      if (view === "dashboard") {
+        refreshDashboard();
+      }
+      if (view === "home") {
+        refreshHomeAvailability();
+      }
+    }
+
+    function startBooking() {
+      showView("form");
+      setActiveNav("form");
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value.trim();
+      const error = document.getElementById("login-error");
+
+      if (!email || password !== "parish") {
+        error.classList.remove("hidden");
+        return;
+      }
+
+      error.classList.add("hidden");
+      state.loggedIn = true;
+      updateAuthUI();
+      navigateTo("dashboard");
+    }
+
+    function logout() {
+      state.loggedIn = false;
+      updateAuthUI();
+      showView("home");
+      setActiveNav("home");
+      refreshHomeAvailability();
+    }
+
+    /* -------------------------- FORMS -------------------------- */
+
+    function switchSacrament(type) {
+      state.currentSacrament = type;
+      document
+        .getElementById("tab-matrimony")
+        .classList.toggle("active", type === "matrimony");
+      document
+        .getElementById("tab-baptism")
+        .classList.toggle("active", type === "baptism");
+
+      document
+        .getElementById("form-matrimony")
+        .classList.toggle("hidden", type !== "matrimony");
+      document
+        .getElementById("form-baptism")
+        .classList.toggle("hidden", type !== "baptism");
+    }
+
+    function handleReview(e, type) {
+      e.preventDefault();
+      const data = { sacrament: type };
+
+      if (type === "matrimony") {
+        data.weddingDate = document.getElementById("m-wedding-date").value;
+        data.weddingTime = document.getElementById("m-wedding-time").value;
+        data.groomName = document.getElementById("m-groom-name").value;
+        data.brideName = document.getElementById("m-bride-name").value;
+        data.groomContact =
+          document.getElementById("m-groom-contact").value || "";
+        data.brideContact =
+          document.getElementById("m-bride-contact").value || "";
+        data.primaryContact = data.groomContact || data.brideContact;
+
+        const getVal = (name) =>
+          (
+            document.querySelector(
+              'input[name="' + name + '"]:checked'
+            ) || {}
+          ).value || "N/A";
+
+        data.groomSacraments = {
+          baptism: getVal("m-groom-baptism"),
+          eucharist: getVal("m-groom-eucharist"),
+          confirmation: getVal("m-groom-confirmation"),
+        };
+        data.brideSacraments = {
+          baptism: getVal("m-bride-baptism"),
+          eucharist: getVal("m-bride-eucharist"),
+          confirmation: getVal("m-bride-confirmation"),
+        };
+      } else {
+        data.childFullName = [
+          document.getElementById("b-child-given").value,
+          document.getElementById("b-child-middle").value,
+          document.getElementById("b-child-surname").value,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        data.childBirthday =
+          document.getElementById("b-child-birthday").value;
+        data.childSex = document.getElementById("b-child-sex").value;
+        data.parentFather = [
+          document.getElementById("b-father-given").value,
+          document.getElementById("b-father-middle").value,
+          document.getElementById("b-father-surname").value,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        data.parentMother = [
+          document.getElementById("b-mother-given").value,
+          document.getElementById("b-mother-middle").value,
+          document.getElementById("b-mother-surname").value,
+        ]
+          .filter(Boolean)
+          .join(" ");
+        data.address = document.getElementById("b-address").value;
+        data.ninongs = document.getElementById("b-ninongs").value;
+        data.ninangs = document.getElementById("b-ninangs").value;
+        data.baptismDate = document.getElementById("b-date").value;
+        data.baptismTime = document.getElementById("b-time").value;
+        data.primaryContact = document.getElementById("b-contact").value;
+
+        const checkedMarriage =
+          document.querySelector('input[name="b-marriage"]:checked') || {};
+        data.marriageType = checkedMarriage.value || "N/A";
+      }
+
+      state.reviewData = data;
+      renderReview();
+      showView("review");
+      setActiveNav("form");
+    }
+
+    function renderReview() {
+      const d = state.reviewData;
+      if (!d) return;
+
+      const titleEl = document.getElementById("review-title");
+      const sacEl = document.getElementById("review-sacrament");
+      const main = document.getElementById("review-main");
+      const sumType = document.getElementById("review-summary-type");
+      const sumDateTime = document.getElementById(
+        "review-summary-datetime"
+      );
+      const sumContact = document.getElementById("review-summary-contact");
+
+      if (d.sacrament === "matrimony") {
+        titleEl.textContent = "Matrimony Information Sheet";
+        sacEl.textContent = "Sacrament of Matrimony";
+        sumType.textContent = "Matrimony (Wedding Ceremony)";
+
+        main.innerHTML = `
+          <div class="section-title">Proposed Wedding Details</div>
+          <div class="grid-2">
+            <div class="review-item">
+              <div class="review-label">Date</div>
+              <div class="review-value">${d.weddingDate || "—"}</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Time</div>
+              <div class="review-value">${d.weddingTime || "—"}</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div>
+              <div class="section-title">Groom</div>
+              <div class="review-item">
+                <div class="review-label">Name</div>
+                <div class="review-value">${d.groomName || "—"}</div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Contact</div>
+                <div class="review-value">${d.groomContact || "—"}</div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Sacraments Received</div>
+                <div class="review-value">
+                  Baptism: ${d.groomSacraments.baptism}<br/>
+                  Holy Eucharist: ${d.groomSacraments.eucharist}<br/>
+                  Confirmation: ${d.groomSacraments.confirmation}
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="section-title">Bride</div>
+              <div class="review-item">
+                <div class="review-label">Name</div>
+                <div class="review-value">${d.brideName || "—"}</div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Contact</div>
+                <div class="review-value">${d.brideContact || "—"}</div>
+              </div>
+              <div class="review-item mt-2">
+                <div class="review-label">Sacraments Received</div>
+                <div class="review-value">
+                  Baptism: ${d.brideSacraments.baptism}<br/>
+                  Holy Eucharist: ${d.brideSacraments.eucharist}<br/>
+                  Confirmation: ${d.brideSacraments.confirmation}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        sumDateTime.textContent =
+          (d.weddingDate || "—") + " · " + (d.weddingTime || "");
+        sumContact.textContent =
+          d.primaryContact || "No contact number provided yet.";
+      } else {
+        titleEl.textContent = "Baptism Information Sheet";
+        sacEl.textContent = "Sacrament of Baptism";
+        sumType.textContent = "Baptism of Child";
+
+        main.innerHTML = `
+          <div class="section-title">Child's Information</div>
+          <div class="grid-2">
+            <div class="review-item">
+              <div class="review-label">Name</div>
+              <div class="review-value">${d.childFullName || "—"}</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Date of Birth</div>
+              <div class="review-value">${d.childBirthday || "—"}</div>
+            </div>
+          </div>
+          <div class="review-item mt-2">
+            <div class="review-label">Sex</div>
+            <div class="review-value">${d.childSex || "—"}</div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div>
+              <div class="section-title">Father</div>
+              <div class="review-item">
+                <div class="review-label">Name</div>
+                <div class="review-value">${d.parentFather || "—"}</div>
+              </div>
+            </div>
+            <div>
+              <div class="section-title">Mother</div>
+              <div class="review-item">
+                <div class="review-label">Name</div>
+                <div class="review-value">${d.parentMother || "—"}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title mt-3">Family & Sponsors</div>
+          <div class="review-item">
+            <div class="review-label">Address</div>
+            <div class="review-value">${d.address || "—"}</div>
+          </div>
+          <div class="review-item mt-2">
+            <div class="review-label">Parents' Marriage</div>
+            <div class="review-value">${d.marriageType || "—"}</div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div class="review-item">
+              <div class="review-label">Ninongs (Godfathers)</div>
+              <div class="review-value">${(d.ninongs || "—")
+                .replace(/\n/g, "<br/>")}</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Ninangs (Godmothers)</div>
+              <div class="review-value">${(d.ninangs || "—")
+                .replace(/\n/g, "<br/>")}</div>
+            </div>
+          </div>
+        `;
+
+        sumDateTime.textContent =
+          (d.baptismDate || "—") + " · " + (d.baptismTime || "");
+        sumContact.textContent =
+          d.primaryContact || "No contact number provided yet.";
+      }
+    }
+
+    function goBackToForm() {
+      showView("form");
+    }
+
+    /* ---------------- LOCAL STORAGE APPOINTMENTS ---------------- */
+
+    function loadAppointmentsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return arr.map((a) => ({
+          ...a,
+          status: a.status || "pending",
+        }));
+      } catch (e) {
+        console.error("Failed to load from localStorage", e);
+        return [];
+      }
+    }
+
+    function saveAppointmentsToStorage() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(state.appointments)
+        );
+      } catch (e) {
+        console.error("Failed to save to localStorage", e);
+      }
+    }
+
+    function generateReference() {
+      const prefix =
+        state.reviewData && state.reviewData.sacrament === "matrimony"
+          ? "M"
+          : "B";
+      const rand = Math.floor(Math.random() * 900000 + 100000);
+      return `${prefix}-${rand}`;
+    }
+
+    function finalizeAppointment() {
+      if (!state.reviewData) return;
+      const d = state.reviewData;
+      const ref = generateReference();
+      const id = Date.now().toString() + "_" + Math.random().toString(16).slice(2);
+      let slotDate, slotTime, title, overview;
+
+      if (d.sacrament === "matrimony") {
+        slotDate = d.weddingDate;
+        slotTime = d.weddingTime;
+        title = `${d.groomName || "Groom"} & ${d.brideName || "Bride"}`;
+        overview = `Matrimony of ${d.groomName || ""} & ${d.brideName || ""}`;
+      } else {
+        slotDate = d.baptismDate;
+        slotTime = d.baptismTime;
+        title = d.childFullName || "Child for Baptism";
+        overview = `Baptism of ${d.childFullName || ""}`;
+      }
+
+      const appointment = {
+        id,
+        ref,
+        sacrament: d.sacrament,
+        createdAt: new Date().toISOString(),
+        slotDate,
+        slotTime,
+        primaryContact: d.primaryContact || "",
+        title,
+        overview,
+        status: "pending",
+        details: d, // full form data
+      };
+
+      state.appointments.push(appointment);
+      saveAppointmentsToStorage();
+
+      state.finalRef = ref;
+      renderFinal(appointment);
+      refreshDashboard();
+      refreshHomeAvailability();
+      showView("final");
+    }
+
+    function renderFinal(app) {
+      const refEl = document.getElementById("final-reference");
+      refEl.textContent = "Reference: " + app.ref;
+
+      const details = document.getElementById("final-details");
+      const d = app.details;
+
+      let html = "";
+      if (app.sacrament === "matrimony") {
+        html = `
+          <div class="grid-3">
+            <div class="review-item">
+              <div class="review-label">Sacrament</div>
+              <div class="review-value">Matrimony</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Wedding Date</div>
+              <div class="review-value">${d.weddingDate || "—"}</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Wedding Time</div>
+              <div class="review-value">${d.weddingTime || "—"}</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-3">
+            <div>
+              <div class="section-title">Groom</div>
+              <p>${d.groomName || "—"}</p>
+            </div>
+            <div>
+              <div class="section-title">Bride</div>
+              <p>${d.brideName || "—"}</p>
+            </div>
+          </div>
+
+          <div class="mt-3 review-item">
+            <div class="review-label">Contact Number</div>
+            <div class="review-value">${d.primaryContact || "—"}</div>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="grid-3">
+            <div class="review-item">
+              <div class="review-label">Sacrament</div>
+              <div class="review-value">Baptism</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Proposed Date</div>
+              <div class="review-value">${d.baptismDate || "—"}</div>
+            </div>
+            <div class="review-item">
+              <div class="review-label">Proposed Time</div>
+              <div class="review-value">${d.baptismTime || "—"}</div>
+            </div>
+          </div>
+
+          <div class="section-title mt-3">Child</div>
+          <p>${d.childFullName || "—"} (Born: ${
+          d.childBirthday || "—"
+        }, Sex: ${d.childSex || "—"})</p>
+
+          <div class="grid-2 mt-2">
+            <div>
+              <div class="review-label">Father</div>
+              <div class="review-value">${d.parentFather || "—"}</div>
+            </div>
+            <div>
+              <div class="review-label">Mother</div>
+              <div class="review-value">${d.parentMother || "—"}</div>
+            </div>
+          </div>
+
+          <div class="mt-3 review-item">
+            <div class="review-label">Contact Number</div>
+            <div class="review-value">${d.primaryContact || "—"}</div>
+          </div>
+        `;
+      }
+
+      details.innerHTML = html;
+
+      // Hide admin buttons if not logged in
+      const adminBtns = document.getElementById("final-admin-buttons");
+      if (adminBtns) {
+        adminBtns.classList.toggle("hidden", !state.loggedIn);
+      }
+    }
+
+    /* ----------------- DASHBOARD & SUMMARY ----------------- */
+
+    function refreshDashboard() {
+      updateSummaryCards();
+      updateLatestAppointmentCard();
+      renderAdminTable();
+      renderScheduleCalendar();
+      renderScheduleList();
+    }
+
+    function updateSummaryCards() {
+      const total = state.appointments.length;
+      const baptismCount = state.appointments.filter(
+        (a) => a.sacrament === "baptism"
+      ).length;
+      const matrimonyCount = state.appointments.filter(
+        (a) => a.sacrament === "matrimony"
+      ).length;
+
+      document.getElementById("dash-total-count").textContent = total;
+      document.getElementById("dash-baptism-count").textContent =
+        baptismCount;
+      document.getElementById("dash-matrimony-count").textContent =
+        matrimonyCount;
+    }
+
+    function updateLatestAppointmentCard() {
+      const emptyEl = document.getElementById("dashboard-empty");
+      const latestEl = document.getElementById("dashboard-latest");
+
+      if (!state.appointments.length) {
+        emptyEl.classList.remove("hidden");
+        latestEl.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      latestEl.classList.remove("hidden");
+
+      const last = state.appointments[state.appointments.length - 1];
+
+      document.getElementById("dash-sacrament").textContent =
+        last.sacrament === "matrimony"
+          ? "Matrimony Appointment"
+          : "Baptism Appointment";
+      document.getElementById("dash-title").textContent = last.title;
+      document.getElementById("dash-ref").textContent = last.ref;
+      document.getElementById("dash-datetime").textContent =
+        (last.slotDate || "—") + " · " + (last.slotTime || "");
+      document.getElementById("dash-contact").textContent =
+        last.primaryContact || "—";
+    }
+
+    /* ----------------- ADMIN TABLE ----------------- */
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("admin-appointments-table");
+      if (!tbody) return;
+
+      if (!state.appointments.length) {
+        tbody.innerHTML =
+          '<tr><td colspan="7" class="text-muted">No appointments yet.</td></tr>';
+        return;
+      }
+
+      const sorted = [...state.appointments].sort((a, b) => {
+        const ad = (a.slotDate || "") + (a.slotTime || "");
+        const bd = (b.slotDate || "") + (b.slotTime || "");
+        return ad.localeCompare(bd);
+      });
+
+      let rows = "";
+      sorted.forEach((a) => {
+        const statusClass = a.status === "done" ? "done" : "pending";
+        const statusLabel = a.status === "done" ? "Done" : "Pending";
+        const sacLabel = a.sacrament === "baptism" ? "Baptism" : "Matrimony";
+        rows += `
+          <tr>
+            <td>${a.ref}</td>
+            <td>${a.slotDate || "—"}</td>
+            <td>${a.slotTime || "—"}</td>
+            <td>${a.title || "—"}</td>
+            <td>${sacLabel}</td>
+            <td><span class="badge-status ${statusClass}">${statusLabel}</span></td>
+            <td style="text-align:center;">
+              <input type="checkbox" ${a.status === "done" ? "checked" : ""} onchange="toggleAppointmentStatus('${a.id}', this.checked)" />
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rows;
+    }
+
+    function toggleAppointmentStatus(id, isDone) {
+      const a = state.appointments.find((appt) => appt.id === id);
+      if (!a) return;
+      a.status = isDone ? "done" : "pending";
+      saveAppointmentsToStorage();
+      refreshDashboard();
+      refreshHomeAvailability();
+    }
+
+    /* ----------------- SCHEDULE CHECKER ----------------- */
+
+    function formatYMD(year, month, day) {
+      const m = String(month + 1).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      return `${year}-${m}-${d}`;
+    }
+
+    function initCalendarToToday() {
+      const today = new Date();
+      state.calendarYear = today.getFullYear();
+      state.calendarMonth = today.getMonth();
+      state.selectedDate = formatYMD(
+        state.calendarYear,
+        state.calendarMonth,
+        today.getDate()
+      );
+    }
+
+    function changeMonth(delta) {
+      let m = state.calendarMonth + delta;
+      let y = state.calendarYear;
+      if (m < 0) {
+        m = 11;
+        y -= 1;
+      } else if (m > 11) {
+        m = 0;
+        y += 1;
+      }
+      state.calendarMonth = m;
+      state.calendarYear = y;
+      renderScheduleCalendar();
+      renderScheduleList();
+    }
+
+    function onFilterChange() {
+      state.filters.baptism = document.getElementById(
+        "filter-baptism"
+      ).checked;
+      state.filters.matrimony = document.getElementById(
+        "filter-matrimony"
+      ).checked;
+      renderScheduleCalendar();
+      renderScheduleList();
+    }
+
+    function filteredAppointments() {
+      return state.appointments.filter((a) => {
+        if (a.sacrament === "baptism" && !state.filters.baptism) return false;
+        if (a.sacrament === "matrimony" && !state.filters.matrimony)
+          return false;
+        return true;
+      });
+    }
+
+    function renderScheduleCalendar() {
+      const grid = document.getElementById("schedule-calendar-grid");
+      const label = document.getElementById("schedule-month-label");
+      const year = state.calendarYear;
+      const month = state.calendarMonth;
+
+      const monthNames = [
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+      label.textContent = `${monthNames[month]} ${year}`;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDay = new Date(year, month, 1).getDay();
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      let html = "";
+      // headers
+      for (const name of dayNames) {
+        html += `<div class="schedule-day header">${name}</div>`;
+      }
+      // blanks before first day
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="schedule-day inactive"></div>`;
+      }
+
+      const allFiltered = filteredAppointments();
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = formatYMD(year, month, day);
+        const apps = allFiltered.filter((a) => a.slotDate === dateStr);
+        const baptismCount = apps.filter(
+          (a) => a.sacrament === "baptism"
+        ).length;
+        const matrimonyCount = apps.filter(
+          (a) => a.sacrament === "matrimony"
+        ).length;
+
+        const isSelected = state.selectedDate === dateStr;
+        const selectedClass = isSelected ? "selected" : "";
+
+        let countsHtml = "";
+        let dotsHtml = "";
+
+        if (baptismCount || matrimonyCount) {
+          countsHtml = `<div class="schedule-day-counts">${baptismCount ? baptismCount + " B " : ""}${
+            matrimonyCount ? matrimonyCount + " M" : ""
+          }</div>`;
+
+          if (baptismCount) {
+            dotsHtml += `<span class="dot-pill baptism"><span class="dot"></span> Baptism</span>`;
+          }
+          if (matrimonyCount) {
+            dotsHtml += `<span class="dot-pill matrimony"><span class="dot"></span> Matrimony</span>`;
+          }
+        }
+
+        html += `
+          <div class="schedule-day ${selectedClass}" onclick="selectCalendarDay('${dateStr}')">
+            <div class="schedule-day-number">${day}</div>
+            ${countsHtml}
+            <div class="dot-row">${dotsHtml}</div>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function selectCalendarDay(dateStr) {
+      state.selectedDate = dateStr;
+      renderScheduleCalendar();
+      renderScheduleList();
+    }
+
+    function renderScheduleList() {
+      const label = document.getElementById(
+        "schedule-selected-date-label"
+      );
+      const listEl = document.getElementById("schedule-items");
+      listEl.innerHTML = "";
+
+      if (!state.selectedDate) {
+        label.textContent = "Select a day to see its appointments.";
+        return;
+      }
+
+      label.textContent = `Appointments on ${state.selectedDate}`;
+
+      const dayApps = filteredAppointments().filter(
+        (a) => a.slotDate === state.selectedDate
+      );
+
+      if (!dayApps.length) {
+        listEl.innerHTML =
+          '<div class="text-muted" style="font-size:0.85rem;">No appointments for this date with the current filters.</div>';
+        return;
+      }
+
+      let html = "";
+      dayApps
+        .sort((a, b) => (a.slotTime || "").localeCompare(b.slotTime || ""))
+        .forEach((a) => {
+          const sacClass =
+            a.sacrament === "baptism"
+              ? "schedule-sac-baptism"
+              : "schedule-sac-matrimony";
+          const sacLabel =
+            a.sacrament === "baptism" ? "Baptism" : "Matrimony";
+
+          html += `
+            <div class="schedule-item">
+              <div>
+                <div class="schedule-label">${a.slotTime || "Time not set"}</div>
+                <div>${a.title || a.overview}</div>
+                <div class="text-muted" style="font-size:0.78rem;">Ref: ${
+                  a.ref
+                }</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="schedule-sac-badge ${sacClass}">${sacLabel}</div>
+                <div class="text-muted" style="font-size:0.75rem; margin-top:0.25rem;">
+                  ${a.primaryContact || "No contact"}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+      listEl.innerHTML = html;
+    }
+
+    /* ----------------- HOME OPEN DATES ----------------- */
+
+    function refreshHomeAvailability() {
+      const listEl = document.getElementById("home-availability-list");
+      if (!listEl) return;
+
+      const today = new Date();
+      const openDates = [];
+
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(today);
+        d.setDate(d.getDate() + i);
+        const y = d.getFullYear();
+        const m = d.getMonth();
+        const day = d.getDate();
+        const ymd = formatYMD(y, m, day);
+
+        const hasAppointment = state.appointments.some(
+          (a) => a.slotDate === ymd
+        );
+        if (!hasAppointment) {
+          openDates.push({
+            ymd,
+            label: d.toLocaleDateString(undefined, {
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+            }),
+          });
+        }
+      }
+
+      if (!openDates.length) {
+        listEl.innerHTML =
+          '<span class="text-muted">All upcoming dates in the next 30 days already have at least one appointment recorded.</span>';
+        return;
+      }
+
+      const items = openDates
+        .slice(0, 12)
+        .map(
+          (d) =>
+            `<div style="padding:0.25rem 0;">${d.label} &nbsp;<span class="chip">Open</span></div>`
+        )
+        .join("");
+      listEl.innerHTML = items;
+    }
+
+    /* ----------------- INITIAL SETUP ----------------- */
+
+    function initCalendarToTodayWrapper() {
+      const today = new Date();
+      state.calendarYear = today.getFullYear();
+      state.calendarMonth = today.getMonth();
+      state.selectedDate = formatYMD(
+        state.calendarYear,
+        state.calendarMonth,
+        today.getDate()
+      );
+    }
+
+    function init() {
+      state.appointments = loadAppointmentsFromStorage();
+      initCalendarToTodayWrapper();
+      refreshDashboard();
+      refreshHomeAvailability();
+      showView("home");
+      setActiveNav("home");
+      updateAuthUI();
+    }
+
+    init();
+  </script>
+</body>
+</html>
